@@ -41,7 +41,9 @@ public class SecurityConfig {
                         .requestMatchers("/images/**").permitAll()
                         .requestMatchers("/index.html").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
+                       .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/api/products/**").permitAll()
+                       .requestMatchers("/api/products/**").permitAll()
                         .requestMatchers("/api/auth/change-password").authenticated()
 
                         .anyRequest().authenticated()
@@ -63,15 +65,18 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
+
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception{
         return authConfig.getAuthenticationManager();
     }
+
     @Bean
     public UserDetailsService userDetailsService(){
         return username -> (UserDetails) userRepository.findByEmail(username)
                 .orElseThrow(()-> new UsernameNotFoundException("User not found"));
     }
+
     @Bean
     public DaoAuthenticationProvider authenticationProvider(){
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();

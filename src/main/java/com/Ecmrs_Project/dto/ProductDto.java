@@ -27,6 +27,7 @@ public class ProductDto {
 
     private String image;
 
+
     private List<CommentDto> comments;
 
 

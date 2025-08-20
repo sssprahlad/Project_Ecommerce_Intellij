@@ -22,9 +22,10 @@ package com.Ecmrs_Project;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "com.Ecmrs_Project")
 public class ProjectEcommersApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ProjectEcommersApplication.class, args);
 	}
 }
+
